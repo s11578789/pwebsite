@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Gobin | Designer & Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Soothing Green Palette */
+            --bg-primary: #f1f4f0; 
+            --bg-secondary: #e2e8e1;
+            --accent: #2d342d;
+            --text-muted: #5d665d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--accent);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Instrument Serif', serif;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(241, 244, 240, 0.85);
+            border-bottom: 1px solid rgba(45, 52, 45, 0.05);
+        }
+
+        .project-card {
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-image-container {
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .project-image-container img {
+            transition: transform 0.6s scale(1.05);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 768px) {
+            .masonry-item:nth-child(even) {
+                margin-top: 4rem;
+            }
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s ease;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--accent);
+            z-index: -1;
+            transition: height 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            color: #f1f4f0;
+        }
+
+        .btn-primary:hover::after {
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-semibold tracking-tighter italic serif">
+            GOBIN<span class="font-light not-italic font-sans text-sm tracking-widest ml-1 opacity-60">PORTFOLIO</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+            <a href="#work" class="hover:opacity-50 transition">Work</a>
+            <a href="#about" class="hover:opacity-50 transition">About</a>
+            <a href="research.html" class="hover:opacity-50 transition">Research</a>
+            <a href="#contact" class="hover:opacity-50 transition">Contact</a>
+        </div>
+        <button class="md:hidden text-2xl">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center px-6 md:px-20 pt-20">
+        <div class="max-w-5xl">
+            <h2 class="text-xs uppercase tracking-[0.4em] text-[#7a8a7a] mb-8 reveal">Hong Kong</h2>
+            <h1 class="text-6xl md:text-9xl serif leading-[0.85] mb-10 reveal" style="transition-delay: 0.1s;">
+                Crafting <br> <span class="italic">digital</span> <br> solutions.
+            </h1>
+            <p class="text-lg md:text-2xl text-[#5d665d] max-w-2xl leading-relaxed reveal font-light" style="transition-delay: 0.2s;">
+                I am Gobin, a designer and developer based in Hong Kong. I focus on creating clean, efficient, and user-centric digital experiences.
+            </p>
+            <div class="mt-12 reveal" style="transition-delay: 0.3s;">
+                <a href="#work" class="btn-primary border border-[#2d342d] px-10 py-5 inline-block text-xs uppercase tracking-[0.2em] font-bold">
+                    View Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Grid -->
+    <section id="work" class="py-24 px-6 md:px-20" style="background-color: var(--bg-primary);">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 reveal">
+            <h3 class="text-5xl md:text-7xl serif italic mb-4 md:mb-0">Selected Projects</h3>
+            <span class="text-xs uppercase tracking-widest text-[#7a8a7a]">Archives 2024 — 2025</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+            <div class="project-card masonry-item reveal">
+                <div class="project-image-container bg-[#d8ddd6] rounded-sm overflow-hidden shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=800" alt="Project" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="mt-8">
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-[#7a8a7a]">Web Design</span>
+                    <h4 class="text-3xl mt-2 serif font-light">Digital Concept</h4>
+                </div>
+            </div>
+            
+            <div class="project-card masonry-item reveal" style="transition-delay: 0.1s;">
+                <div class="project-image-container bg-[#d8ddd6] rounded-sm overflow-hidden shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800" alt="Project" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="mt-8">
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-[#7a8a7a]">Identity</span>
+                    <h4 class="text-3xl mt-2 serif font-light">Visual System</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 md:px-20" style="background-color: var(--bg-secondary);">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#7a8a7a] mb-16 reveal text-center">Philosophy</h3>
+            <p class="text-3xl md:text-5xl serif leading-[1.2] reveal text-center font-light">
+                I believe that <span class="italic">meaningful design</span> happens when we strip away the noise and focus on the core user experience.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mt-32">
+                <div class="reveal">
+                    <h5 class="font-bold text-[10px] uppercase tracking-widest mb-6 border-b border-[#2d342d]/10 pb-4">01. Interaction</h5>
+                    <p class="text-sm text-[#5d665d] leading-relaxed font-light">Creating intuitive paths for users to explore and connect with content.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <h5 class="font-bold text-[10px] uppercase tracking-widest mb-6 border-b border-[#2d342d]/10 pb-4">02. Aesthetics</h5>
+                    <p class="text-sm text-[#5d665d] leading-relaxed font-light">Developing refined visual languages that stand the test of time.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <h5 class="font-bold text-[10px] uppercase tracking-widest mb-6 border-b border-[#2d342d]/10 pb-4">03. Performance</h5>
+                    <p class="text-sm text-[#5d665d] leading-relaxed font-light">Ensuring fast, reliable, and accessible code across all platforms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 md:px-20" style="background-color: var(--bg-primary);">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <h2 class="text-6xl md:text-8xl serif italic mb-12 leading-tight">Let's build <br> something.</h2>
+                <div class="space-y-6">
+                    <a href="mailto:s1157878@s.eduhk.hk" class="block text-2xl md:text-3xl serif hover:opacity-50 transition-opacity">s1157878@s.eduhk.hk</a>
+                    <div class="flex space-x-8 pt-10">
+                        <a href="#" class="text-[10px] uppercase tracking-[0.3em] font-bold hover:opacity-40 transition">LinkedIn</a>
+                        <a href="#" class="text-[10px] uppercase tracking-[0.3em] font-bold hover:opacity-40 transition">Behance</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/40 backdrop-blur-sm p-8 md:p-14 rounded-sm border border-[#2d342d]/5 reveal" style="transition-delay: 0.1s;">
+                <form id="contactForm" class="space-y-8">
+                    <div>
+                        <label class="text-[10px] uppercase tracking-widest font-black text-[#7a8a7a] block mb-3">Your Name</label>
+                        <input type="text" name="name" placeholder="John Doe" class="w-full bg-transparent border-b border-[#2d342d]/10 py-4 focus:outline-none focus:border-[#2d342d] transition text-sm">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase tracking-widest font-black text-[#7a8a7a] block mb-3">Email Address</label>
+                        <input type="email" name="email" placeholder="email@example.com" class="w-full bg-transparent border-b border-[#2d342d]/10 py-4 focus:outline-none focus:border-[#2d342d] transition text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-[#2d342d] text-[#f1f4f0] py-5 text-[10px] uppercase tracking-[0.3em] font-black hover:bg-zinc-800 transition">
+                        Send Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 md:px-20 border-t border-[#2d342d]/5 flex flex-col md:flex-row justify-between items-center text-[10px] tracking-widest text-[#7a8a7a] uppercase font-medium" style="background-color: var(--bg-primary);">
+        <p>&copy; 2026 Gobin — Hong Kong</p>
+        <div class="mt-6 md:mt-0">
+            <p>Designed for Excellence</p>
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            btn.innerText = "INQUIRY SENT ✓";
+            btn.style.backgroundColor = "#7a8a7a";
+            form.reset();
+            setTimeout(() => {
+                btn.innerText = "SEND INQUIRY";
+                btn.style.backgroundColor = "#2d342d";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
